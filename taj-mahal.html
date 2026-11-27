@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -88,12 +89,10 @@ nav a:hover {
     display: flex;
     align-items: center;
     padding: 80px 9%;
-
     background:
         linear-gradient(90deg, #21110eea, #21110e55),
         url("https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1800")
         center/cover no-repeat;
-
     color: white;
 }
 
@@ -333,12 +332,13 @@ h2 {
 }
 
 .ar-box {
-    max-width: 750px;
+    max-width: 900px;
     margin: auto;
-    background: white;
-    padding: 40px 25px;
-    border-radius: 10px;
-    box-shadow: 0 8px 30px #0001;
+    background: #fbf5eb;
+    padding: 38px 30px;
+    border: 1px solid #d8bd91;
+    border-radius: 14px;
+    box-shadow: 0 14px 38px rgba(45,25,15,.13);
 }
 
 .ar-icon {
@@ -356,6 +356,55 @@ h2 {
     font-size: 12px;
     color: #956b35;
     margin-top: 12px;
+}
+
+/* PREMIUM 3D MODEL VIEWER */
+
+.vhe-3d-preview {
+    width: 100%;
+    max-width: 850px;
+    margin: 24px auto 34px;
+    text-align: left;
+}
+
+.vhe-3d-preview h3 {
+    font-family: 'Cinzel', serif;
+    color: #48251c;
+    font-size: 21px;
+    margin: 0 0 10px;
+}
+
+.vhe-3d-preview p {
+    color: #796b5d;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 16px;
+}
+
+.vhe-3d-preview model-viewer {
+    display: block;
+    width: 100%;
+    height: 480px;
+    background: radial-gradient(
+        ellipse at center,
+        #806b57 0%,
+        #49382e 65%,
+        #251813 100%
+    ) !important;
+    border: 3px solid #c49a5a;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.30);
+    --poster-color: #49382e;
+}
+
+@media (max-width: 600px) {
+    .vhe-3d-preview model-viewer {
+        height: 340px;
+    }
+
+    .ar-box {
+        padding: 28px 16px;
+    }
 }
 
 /* FOOTER */
@@ -426,39 +475,6 @@ footer a {
 }
 </style>
 
-<!-- VHE 3D MODEL VIEWER STYLES: used only inside the existing AR section -->
-<style>
-.vhe-3d-preview {
-    width: 100%;
-    max-width: 680px;
-    margin: 24px auto 30px;
-    text-align: left;
-}
-.vhe-3d-preview h3 {
-    font-family: inherit;
-    color: #48251c;
-    font-size: 18px;
-    margin: 0 0 10px;
-}
-.vhe-3d-preview p {
-    color: #796b5d;
-    font-size: 13px;
-    line-height: 1.6;
-    margin: 0 0 12px;
-}
-.vhe-3d-preview model-viewer {
-    display: block;
-    width: 100%;
-    height: 420px;
-    background: #f4eee5;
-    border: 1px solid #e2d5c4;
-    border-radius: 8px;
-    --poster-color: #f4eee5;
-}
-@media (max-width: 600px) {
-    .vhe-3d-preview model-viewer { height: 320px; }
-}
-</style>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 
 </head>
@@ -738,10 +754,15 @@ footer a {
     <h2>Explore Taj Mahal in Augmented Reality</h2>
 
     <div class="ar-box">
-        <!-- Added 3D model preview; existing AR content and buttons below are preserved -->
+
         <div class="vhe-3d-preview">
             <h3>Explore the Taj Mahal 3D Model</h3>
-            <p>Drag to rotate, scroll or pinch to zoom, and explore the monument from every angle.</p>
+
+            <p>
+                Drag to rotate, scroll or pinch to zoom,
+                and explore the monument from every angle.
+            </p>
+
             <model-viewer
                 src="3d-models/taj_mahal.glb"
                 alt="Interactive 3D model of Taj Mahal"
@@ -755,7 +776,6 @@ footer a {
                 loading="eager">
             </model-viewer>
         </div>
-
 
         <div class="ar-icon">🏛️</div>
 
@@ -857,10 +877,7 @@ heritageAudio.addEventListener("error", () => {
 
 });
 
-
-/* =========================================
-   UNITY TAJ MAHAL AR CONNECTION
-   ========================================= */
+/* UNITY TAJ MAHAL AR CONNECTION */
 
 function openTajMahalAR() {
 
@@ -870,16 +887,9 @@ function openTajMahalAR() {
     arStatus.textContent =
         "Opening Taj Mahal AR...";
 
-    /*
-       This custom URL is registered by
-       the Unity Android application.
-    */
-
     window.location.href =
         "virtualheritage://tajmahal";
-
 }
-
 
 /* Stop audio when leaving page */
 
