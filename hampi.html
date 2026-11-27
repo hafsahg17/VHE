@@ -170,9 +170,7 @@ section { padding: 80px 9%; }
     margin-top: 8px;
 }
 
-.history {
-    background: var(--light);
-}
+.history { background: var(--light); }
 
 .history-grid {
     display: grid;
@@ -189,9 +187,7 @@ section { padding: 80px 9%; }
     border-radius: 5px;
 }
 
-.architecture {
-    background: var(--cream);
-}
+.architecture { background: var(--cream); }
 
 .architecture-cards {
     display: grid;
@@ -219,9 +215,7 @@ section { padding: 80px 9%; }
     line-height: 1.8;
 }
 
-.gallery {
-    background: var(--light);
-}
+.gallery { background: var(--light); }
 
 .gallery-grid {
     display: grid;
@@ -326,6 +320,24 @@ button:hover { background: #e0b76e; }
     margin-bottom: 20px;
 }
 
+.ar-button {
+    display: inline-block;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 700;
+}
+
+.ar-button:hover {
+    background: #e0b76e;
+}
+
 footer {
     background: var(--dark);
     color: #d8c5ad;
@@ -362,6 +374,7 @@ footer span { color: var(--gold); }
 
 <nav>
     <a class="logo" href="index.html">VIRTUAL HERITAGE</a>
+
     <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="#history">History</a>
@@ -388,12 +401,14 @@ footer span { color: var(--gold); }
     <div>
         <div class="section-subtitle">The Lost City</div>
         <h2 class="section-title">Welcome to Hampi</h2>
+
         <p>
             Hampi is a historic village located on the banks of the
             Tungabhadra River in Karnataka. It was once the capital of
             the powerful Vijayanagara Empire and became one of the
             most prosperous cities in medieval India.
         </p>
+
         <p>
             Today, Hampi is famous for its spectacular stone temples,
             royal structures, massive boulders, ancient markets and
@@ -412,14 +427,17 @@ footer span { color: var(--gold); }
         <h2>14th</h2>
         <p>Century rise of the empire</p>
     </div>
+
     <div class="fact">
         <h2>1986</h2>
         <p>UNESCO World Heritage inscription</p>
     </div>
+
     <div class="fact">
         <h2>160+</h2>
         <p>Square kilometres of heritage landscape</p>
     </div>
+
     <div class="fact">
         <h2>Karnataka</h2>
         <p>Location in southern India</p>
@@ -464,6 +482,7 @@ footer span { color: var(--gold); }
 <section class="architecture" id="architecture">
     <div class="section-subtitle">Art and Engineering</div>
     <h2 class="section-title">Architectural Highlights</h2>
+
     <p class="content-text">
         Hampi showcases a remarkable combination of Dravidian
         temple architecture, detailed stone carvings and impressive
@@ -527,6 +546,7 @@ footer span { color: var(--gold); }
 <section class="gallery" id="gallery">
     <div class="section-subtitle">Visual Journey</div>
     <h2 class="section-title">Explore Hampi Gallery</h2>
+
     <p class="content-text">
         Discover some of the remarkable monuments and historic
         structures that make Hampi a unique heritage destination.
@@ -597,23 +617,34 @@ footer span { color: var(--gold); }
     </div>
 </section>
 
-<section class="ar-section">
+<!-- HAMPI AR SECTION -->
+<section class="ar-section" id="ar">
     <div class="section-subtitle">Immersive Experience</div>
-    <h2 class="section-title">Explore Hampi in Augmented Reality</h2>
+
+    <h2 class="section-title">
+        Explore Hampi in Augmented Reality
+    </h2>
 
     <div class="ar-box">
         <h3>Bring Heritage to Life</h3>
 
         <p>
             Experience historical monuments through an interactive
-            Augmented Reality experience. Scan a supported heritage
-            image to explore a digital 3D monument model.
+            Augmented Reality experience. Download our Unity AR
+            application and explore the Hampi 3D model on a real surface.
         </p>
 
-        <button onclick="showARMessage()">OPEN AR SCANNER</button>
+        <a
+            class="ar-button"
+            href="https://github.com/hafsahg17/VHE/releases/download/v1.0/hampi.apk"
+            target="_blank"
+            rel="noopener">
+            📱 DOWNLOAD HAMPI AR APP
+        </a>
 
         <p id="arMessage" style="margin-top:15px;font-size:13px;color:#956b35;">
-            AR application connection is not configured yet.
+            Download the APK, install it on your Android phone,
+            and open the Hampi AR scanner.
         </p>
     </div>
 </section>
@@ -621,7 +652,11 @@ footer span { color: var(--gold); }
 <footer>
     <span>VIRTUAL HERITAGE EXPLORER</span>
     <p>Discover the past. Experience the present. Preserve the future.</p>
-    <p><a href="index.html" style="color:var(--gold);">← Back to Home</a></p>
+    <p>
+        <a href="index.html" style="color:var(--gold);">
+            ← Back to Home
+        </a>
+    </p>
     <p>© 2026 Virtual Heritage Explorer</p>
 </footer>
 
@@ -660,10 +695,10 @@ heritageAudio.addEventListener("error", () => {
         "Audio file could not be loaded. Please check the audio folder.";
 });
 
-function showARMessage() {
-    document.getElementById("arMessage").textContent =
-        "AR integration will open here once the Unity application is connected.";
-}
+/* AR APP
+   The button above downloads the Hampi APK from GitHub Releases.
+   Install the APK on an Android phone, then open the app manually.
+*/
 
 window.addEventListener("pagehide", () => {
     heritageAudio.pause();
